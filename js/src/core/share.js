@@ -5,7 +5,6 @@ export const SITE = 'https://efebdemirkan.github.io/cicegin-hazir/';
 export const GIFT_PAGE = 'hediye.html';
 export const DESIGN_PAGE = 'tasarla.html';
 export const LIMITS = { name: 24, note: 240 };
-const MAX_NOTE_LINES = 8;
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const packDesign = ({ stems, paper, shape }) => {
     const keys = [...new Set(stems.map((s) => variantKey(s.flower, s.color)))];
@@ -16,17 +15,11 @@ const unpackDesign = (text) => {
     const variants = keys.split('.').map((key) => VARIANTS.find((v) => v.key === key));
     const paperId = PAPERS.find((p) => p.id === paper)?.id;
     const wrap = WRAPS.find((w) => w.id === shape);
-    if (!paperId || !wrap || rest.length > 0)
-        return null;
-    try {
-        return { stems: readStems([...order].map((letter) => variants[LETTERS.indexOf(letter)])), paper: paperId, shape: wrap.id };
-    }
-    catch {
-        return null;
-    }
+    const stems = readStems([...order].map((letter) => variants[LETTERS.indexOf(letter)]));
+    return paperId && wrap && rest.length === 0 && stems.length > 0 ? { stems, paper: paperId, shape: wrap.id } : null;
 };
 export const cleanName = (text) => [...text.replace(/\s+/g, ' ').trim()].slice(0, LIMITS.name).join('');
-export const cleanNote = (text) => [...text.replace(/\r\n?/g, '\n').trim().split('\n').slice(0, MAX_NOTE_LINES).join('\n')].slice(0, LIMITS.note).join('').trim();
+export const cleanNote = (text) => [...text.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()].slice(0, LIMITS.note).join('').trim();
 const cleanWords = ({ to, from, note }) => ({ to: cleanName(to), from: cleanName(from), note: cleanNote(note) });
 const packWords = (words) => {
     const { to, from, note } = cleanWords(words);

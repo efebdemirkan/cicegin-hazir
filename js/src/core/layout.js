@@ -15,6 +15,7 @@ const SLOTS = [
 const GREEN_SLOTS = [
     [-19, 0], [21, 4], [-3, 6], [29, -6], [-28, -4], [10, 6], [-11, 4], [25, 4], [-24, 2], [4, 0], [33, -14], [-33, -14], [15, 8],
 ];
+const NEXT_ROUND = { lean: 3.5, reach: -20 };
 const GREEN_CLEARANCE = 8;
 const FIRST_GREEN_REACH = 178;
 const FULL_ZOOM = 0.78;
@@ -49,8 +50,10 @@ const placeBloom = ({ flower, color }, i, { spread, leafScale }) => {
     };
 };
 const placeGreen = ({ flower, color }, i, farthest, { spread }) => {
-    const [slotLean, reach] = GREEN_SLOTS[i % GREEN_SLOTS.length];
-    const lean = slotLean * spread;
+    const [slotLean, slotReach] = GREEN_SLOTS[i % GREEN_SLOTS.length];
+    const round = Math.floor(i / GREEN_SLOTS.length);
+    const lean = (slotLean + round * NEXT_ROUND.lean) * spread;
+    const reach = slotReach + round * NEXT_ROUND.reach;
     const distance = Math.max(FIRST_GREEN_REACH, farthest + GREEN_CLEARANCE) + reach;
     return {
         slot: `y${i}`, flower, color, isGreen: true, x: CENTER_X + distance * Math.sin(radians(lean)), y: FRAME.tieY - distance * Math.cos(radians(lean)),

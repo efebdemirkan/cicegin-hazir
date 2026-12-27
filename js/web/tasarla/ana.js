@@ -94,6 +94,12 @@ const openEditor = (start) => {
         dialog.showModal();
     };
     dialog.addEventListener('input', refreshLinks);
+    [fields.to, fields.from].forEach((field) => field.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' || event.isComposing)
+            return;
+        event.preventDefault();
+        field.blur();
+    }));
     one('#baska').addEventListener('click', async () => { one('#yolla-durum').textContent = await shareText(messageNow()); });
     one('#gonder').addEventListener('click', () => openSend());
     one('#goster').addEventListener('click', () => openPreview(design));

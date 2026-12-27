@@ -1,5 +1,4 @@
 import { colorById, flowerById, FLOWERS, variantKey } from "./catalog.js";
-import { RuleError } from "./errors.js";
 export const MAX_STEMS = 26;
 export const addStem = (stems, stem) => (stems.length >= MAX_STEMS ? [...stems] : [...stems, stem]);
 export const removeStem = (stems, { flower, color }) => {
@@ -15,12 +14,8 @@ const isStem = (value) => {
     return FLOWERS.some((f) => f.id === flower && f.colors.some((c) => c === color));
 };
 export const readStems = (value) => {
-    if (!Array.isArray(value) || value.length === 0)
-        throw new RuleError('Bukete en az bir çiçek ekle.');
-    if (value.length > MAX_STEMS)
-        throw new RuleError(`Bir bukete en fazla ${MAX_STEMS} sap sığar.`);
-    if (!value.every(isStem))
-        throw new RuleError('Bukette tanımadığımız bir çiçek var.');
+    if (!Array.isArray(value) || value.length > MAX_STEMS || !value.every(isStem))
+        return [];
     return value.map(({ flower, color }) => ({ flower, color }));
 };
 export const countByKey = (stems) => {
@@ -38,9 +33,3 @@ export const groupStems = (stems) => {
     const firsts = stems.filter((s, i) => stems.findIndex((x) => x.flower === s.flower && x.color === s.color) === i);
     return firsts.map((s) => ({ ...s, key: variantKey(s.flower, s.color), label: stemLabel(s), count: counts[variantKey(s.flower, s.color)] }));
 };
-const s = (flower, color) => ({ flower, color });
-export const SAMPLE_STEMS = [
-    s('sakayik', 'mercan'), s('gul', 'pudra'), s('gul', 'beyaz'), s('gul', 'kirmizi'), s('sakayik', 'pudra'), s('karanfil', 'pudra'),
-    s('papatya', 'beyaz'), s('gul', 'fusya'), s('krizantem', 'beyaz'), s('gul', 'pudra'), s('gerbera', 'mercan'), s('papatya', 'beyaz'),
-    s('okaliptus', 'yesil'), s('cipso', 'beyaz'), s('ruskus', 'yesil'), s('okaliptus', 'yesil'), s('cipso', 'beyaz'), s('ruskus', 'yesil'),
-];

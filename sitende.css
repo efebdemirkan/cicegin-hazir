@@ -1,0 +1,41 @@
+/* Tek ekranlık reklam. Zemin, televizyondaki kanalın rengini alır; renkler buket.css içinde. */
+:root{color-scheme:light;--kenar:max(5vw,20px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--zemin);transition:background-color .6s}
+body{min-height:100svh;display:flex;flex-direction:column;color:var(--yazi);font:18px/1.5 Metin,system-ui,sans-serif;overflow-x:clip;transition:color .4s}
+a{color:inherit}
+img{display:block}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+header{padding:18px var(--kenar) 0}
+.marka{display:inline-flex;align-items:center;gap:12px;font:800 23px/1 Baslik,system-ui,sans-serif;letter-spacing:-.025em;text-decoration:none}
+.marka img{border-radius:11px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:20px var(--kenar) calc(32px + env(safe-area-inset-bottom))}
+h1{font:800 clamp(40px,11vw,60px)/.96 Baslik,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.soz p{margin-top:14px;max-width:34ch;text-wrap:pretty}
+.tv{position:relative;margin-inline:calc(var(--kenar)*-1);display:grid;justify-items:center}
+#tv{width:100%;height:min(104vw,56svh);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#tv:active{cursor:grabbing}
+#tv canvas{display:block}
+/* WebGL yoksa ekran düz bir çerçevede durur. */
+#tv .duz-ekran{width:auto;max-width:88%;height:100%;object-fit:contain;margin:auto;border:18px solid #8f1550;border-radius:40px;background:#8f1550}
+#kanal{min-height:44px;padding:0 18px;border:2px solid;border-radius:14px;background:none;color:inherit;font:600 16px/1.2 Metin,system-ui,sans-serif;cursor:pointer}
+label{display:block;font-weight:600}
+#dukkan{display:block;width:100%;padding:0 0 4px;border:0;border-bottom:4px solid;border-radius:0;background:none;color:inherit;font:800 clamp(30px,8vw,40px)/1.2 Baslik,system-ui,sans-serif;letter-spacing:-.03em;outline:0}
+#dukkan:focus{border-bottom-style:dashed}
+#dukkan::selection{background:var(--yazi);color:var(--zemin)}
+.sira{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 34px;border-radius:16px;background:var(--yazi);color:var(--zemin);font-weight:600;font-size:20px;text-decoration:none;transition:transform .15s}
+.dugme:active{transform:scale(.97)}
+.duz{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+.kucuk{margin-top:14px;font-size:15px}.kucuk a{display:inline-block;padding:4px 0}
+
+@media(min-width:900px){
+  main{grid-template:"soz tv" 1fr "ulas tv" 1fr/minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4svh,44px) 2vw;padding-top:0}
+  .soz{grid-area:soz;align-self:end}.ulas{grid-area:ulas;align-self:start}
+  .tv{grid-area:tv;margin:0 calc(var(--kenar)*-1) 0 0;align-content:center}
+  #tv{height:min(calc(100svh - 170px),900px)}
+  h1{font-size:clamp(46px,5vw,84px)}
+  .soz p{margin-top:20px;font-size:20px}
+  #dukkan{font-size:clamp(34px,3.2vw,50px);max-width:560px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -2,11 +2,11 @@ import { firstScene, nextScene, pushBy, withoutBranch } from "../../src/core/bou
 import { flowerById, variantKey } from "../../src/core/catalog.js";
 import { FRAME, layoutBouquet } from "../../src/core/layout.js";
 import { DEFAULT_SHAPE, wrapOf } from "../../src/core/wrap.js";
-const STEM_WIDTH = 4;
-const GREEN_STEM_WIDTH = 2.5;
-const GREEN_STEM_FROM = 0.94;
-const LEAF_TOP = 0.2;
-const TRAVEL = 92;
+export const STEM_WIDTH = 4;
+export const GREEN_STEM_WIDTH = 2.5;
+export const GREEN_STEM_FROM = 0.94;
+export const LEAF_TOP = 0.2;
+export const TRAVEL = 92;
 const TURN_IN = 5;
 export const ENTER_MS = 720;
 const STAGGER_MS = 55;
@@ -15,8 +15,8 @@ const TOUCH_MS = 230;
 const GIVE_MS = 620;
 const SLIDE_IN = 'cubic-bezier(.35,.05,.15,1)';
 export const flowerSrc = ({ flower, color }, tilted = false) => `cicek/${variantKey(flower, color)}${flowerById(flower).isGreen ? '' : tilted ? '-yan' : '-on'}.webp`;
-const paperSrc = (paper, side) => `cicek/kagit-${paper}-${side}.webp`;
-const leafSrc = ({ kind, seed }) => `cicek/yaprak-${kind}-${seed}.webp`;
+export const paperSrc = (paper, side) => `cicek/kagit-${paper}-${side}.webp`;
+export const leafSrc = ({ kind, seed }) => `cicek/yaprak-${kind}-${seed}.webp`;
 export const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const picture = (src, style) => {
     const img = new Image();
@@ -28,7 +28,7 @@ const picture = (src, style) => {
 };
 const layer = (className) => Object.assign(document.createElement('div'), { className });
 const px = (value) => `${value}px`;
-const stemLengthOf = ({ x, y }) => Math.hypot(x - FRAME.width / 2, FRAME.tieY - y);
+export const stemLengthOf = ({ x, y }) => Math.hypot(x - FRAME.width / 2, FRAME.tieY - y);
 const placeOf = ({ x, y, lean }) => `translate(${x}px,${y}px) rotate(${lean}deg)`;
 const drawBranch = (placed) => {
     const { size, lean, leaf } = placed;

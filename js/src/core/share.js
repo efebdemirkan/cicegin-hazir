@@ -4,6 +4,7 @@ import { WRAPS, wrapOf } from "./wrap.js";
 export const SITE = 'https://cicegin-hazir.vercel.app/';
 export const GIFT_PAGE = 'hediye.html';
 export const DESIGN_PAGE = 'tasarla.html';
+export const SHOP_PAGE = 'sitende.html';
 export const LIMITS = { name: 24, note: 240 };
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 const packDesign = ({ stems, paper, shape }) => {

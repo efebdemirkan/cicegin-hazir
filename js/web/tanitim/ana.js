@@ -5,7 +5,7 @@ import { all, make, one, siteHere } from "../dom.js";
 import { bouquetFor, cleanName, describe, lettersOf, MAX_NAME } from "./alfabe.js";
 import { flowerSrc, isStill, mountBouquet } from "./cizim.js";
 import { drawRibbon } from "./kurdele.js";
-const DEMO_NAMES = ['Elif', 'Annem', 'Deniz', 'Babaannem', 'Zeynep', 'Sevgilim'];
+const DEMO_NAMES = ['Sude', 'Annem', 'Deniz', 'Babaannem', 'Zeynep', 'Sevgilim'];
 const DEMO_EVERY_MS = 3800;
 const input = one('#isim');
 const views = ['#buket', '#son-buket', '#cep-buket'].map((id) => mountBouquet(one(id)));

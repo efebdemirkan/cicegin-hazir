@@ -1,10 +1,5 @@
-/* Kâğıdın rengi bütün sayfayı boyar; renkler tanıtım sayfasındakilerle aynı. */
-:root{color-scheme:light;--zemin:#ef7a58;--yazi:#1f1433;--murekkep:#1f1433}
-[data-kagit=kraft]{--zemin:#f5c431}
-[data-kagit=pudra]{--zemin:#8f1550;--yazi:#fff}
-[data-kagit=lila]{--zemin:#33185c;--yazi:#fff}
-[data-kagit=adacayi]{--zemin:#174a34;--yazi:#fff}
-[data-kagit=siyah]{--zemin:#f0b3bd}
+/* Kâğıdın rengi bütün sayfayı boyar; renkler buket.css içinde. */
+:root{color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--zemin)}

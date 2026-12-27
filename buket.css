@@ -1,7 +1,15 @@
-/* Bütün sayfaların ortak parçası: yazı tipleri ve buket. Ölçüler web/tanitim/cizim.ts ile birlikte çalışır. */
+/* Bütün sayfaların ortak parçası: yazı tipleri, kâğıda göre zemin rengi ve buket. Ölçüler web/tanitim/cizim.ts ile birlikte çalışır. */
 @font-face{font-family:Baslik;src:url(dosya/baslik.woff2) format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:Metin;src:url(dosya/metin-400.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Metin;src:url(dosya/metin-600.woff2) format('woff2');font-weight:600;font-display:swap}
+
+/* Kâğıt, içinde durduğu alanın rengini de seçer. */
+:root,[data-kagit]{--murekkep:#1f1433;--zemin:#ef7a58;--yazi:#1f1433}
+[data-kagit=kraft]{--zemin:#f5c431}
+[data-kagit=pudra]{--zemin:#8f1550;--yazi:#fff}
+[data-kagit=lila]{--zemin:#33185c;--yazi:#fff}
+[data-kagit=adacayi]{--zemin:#174a34;--yazi:#fff}
+[data-kagit=siyah]{--zemin:#f0b3bd}
 
 .buket{position:relative;aspect-ratio:300/360;pointer-events:none}
 .sahne{position:absolute;left:0;top:0;width:300px;height:360px;transform-origin:0 0}

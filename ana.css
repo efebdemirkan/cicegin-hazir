@@ -1,12 +1,6 @@
 /* Renkler uygulamanın çiçek ve kâğıt listesinden (src/core/catalog.ts), mor ve pembe src/ui/theme.ts içinden. */
 
-/* Seçilen kâğıt bütün sayfanın rengini değiştirir. */
-:root{color-scheme:light;--murekkep:#1f1433;--mor:#1b0d30;--pembe:#b81d6f;--kurdele:#c9768a;--zemin:#ef7a58;--yazi:#1f1433;--kenar:max(5vw,20px)}
-[data-kagit=kraft]{--zemin:#f5c431}
-[data-kagit=pudra]{--zemin:#8f1550;--yazi:#fff}
-[data-kagit=lila]{--zemin:#33185c;--yazi:#fff}
-[data-kagit=adacayi]{--zemin:#174a34;--yazi:#fff}
-[data-kagit=siyah]{--zemin:#f0b3bd}
+:root{color-scheme:light;--mor:#1b0d30;--pembe:#b81d6f;--kurdele:#c9768a;--kenar:max(5vw,20px)}
 
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

@@ -1,0 +1,13 @@
+/* Bütün sayfaların ortak parçası: yazı tipleri ve buket. Ölçüler web/tanitim/cizim.ts ile birlikte çalışır. */
+@font-face{font-family:Baslik;src:url(dosya/baslik.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Metin;src:url(dosya/metin-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Metin;src:url(dosya/metin-600.woff2) format('woff2');font-weight:600;font-display:swap}
+
+.buket{position:relative;aspect-ratio:300/360;pointer-events:none}
+.sahne{position:absolute;left:0;top:0;width:300px;height:360px;transform-origin:0 0}
+.kagit,.dallar{position:absolute;inset:0;width:300px;height:360px;max-width:none}
+.dallar{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dal{position:absolute;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.govde{position:absolute;inset:0}.govde img{position:absolute;max-width:none}
+.sap{position:absolute;background:#4f7238;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

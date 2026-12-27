@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buketini tasarla · Çiçeğin Hazır</title><meta name="description" content="Çiçekleri seç, notunu yaz, buketini sevdiğine bağlantıyla gönder.">
+<meta name="theme-color" content="#f0e6f7"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="simge.png"><link rel="stylesheet" href="buket.css"><link rel="stylesheet" href="tasarla.css"></head>
+<body>
+<div id="tasarim" hidden>
+  <div class="ust">
+    <header><h1><a href="index.html">Çiçeğin Hazır</a></h1><span id="sap" role="status"></span><button id="sifirla" class="duz" type="button">Sıfırla</button></header>
+    <div class="masa">
+      <div id="buket" class="buket"></div><p id="ipucu">Bir tasarım seç ya da çiçek ekle.</p>
+      <fieldset class="kagitlar"><legend class="gizli">Kâğıt rengi</legend><label class="renk"><input type="radio" name="kagit" value="beyaz"><i style="background:#f6f3ed"></i><span class="gizli">Beyaz</span></label><label class="renk"><input type="radio" name="kagit" value="kraft"><i style="background:#c49a6a"></i><span class="gizli">Kraft</span></label><label class="renk"><input type="radio" name="kagit" value="pudra"><i style="background:#e6bcbf"></i><span class="gizli">Pudra</span></label><label class="renk"><input type="radio" name="kagit" value="lila"><i style="background:#c3b2dc"></i><span class="gizli">Lila</span></label><label class="renk"><input type="radio" name="kagit" value="adacayi"><i style="background:#a9bda6"></i><span class="gizli">Adaçayı</span></label><label class="renk"><input type="radio" name="kagit" value="siyah"><i style="background:#2b2f2d"></i><span class="gizli">Siyah</span></label></fieldset>
+    </div>
+    <fieldset class="serit ambalaj"><legend class="gizli">Ambalaj</legend><label class="cip"><input type="radio" name="ambalaj" value="klasik"><span>Klasik</span></label><label class="cip"><input type="radio" name="ambalaj" value="kucuk"><span>Küçük</span></label><label class="cip"><input type="radio" name="ambalaj" value="kulah"><span>Külah</span></label><label class="cip"><input type="radio" name="ambalaj" value="yuksek"><span>Yüksek</span></label></fieldset>
+  </div>
+  <main class="secim">
+    <section id="hazir"><h2>Hazır tasarımla başla</h2><p class="kucuk">Seçtikten sonra istediğin gibi değiştir.</p><div id="tasarimlar" class="serit"></div></section>
+    <fieldset id="suzgec" class="serit"><legend class="gizli">Renge göre göster</legend></fieldset>
+    <div id="cicekler"></div>
+  </main>
+  <footer><button id="goster" class="dugme ikinci" type="button">Çiçekçiye göster</button><button id="gonder" class="dugme" type="button">Not yaz, gönder</button></footer>
+</div>
+<dialog id="yolla" aria-labelledby="yolla-baslik"><form method="dialog">
+  <h2 id="yolla-baslik">Kime gidiyor?</h2>
+  <div class="ikili"><label class="alan">Kime<input id="kime" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Annem"></label><label class="alan">Kimden<input id="kimden" maxlength="24" autocomplete="given-name" autocapitalize="words"></label></div>
+  <label class="alan">Notun<textarea id="not" rows="4" maxlength="240"></textarea></label>
+  <p class="kucuk">Alan kişi bağlantıya dokununca çiçekler tek tek yerleşir, sonra notun çıkar. Uygulama indirmesi gerekmez.</p>
+  <a id="whatsapp" class="dugme" target="_blank" rel="noopener">WhatsApp’tan gönder</a>
+  <button id="baska" class="dugme ikinci" type="button">Başka yolla gönder</button>
+  <a id="onizle" class="duz" target="_blank" rel="noopener" style="text-align:center;align-content:center">Nasıl açıldığını gör</a>
+  <p id="yolla-durum" class="kucuk durum-satiri" role="status"></p>
+  <button class="duz" type="submit">Vazgeç</button>
+</form></dialog>
+<main id="gosterim" class="gosterim" hidden>
+  <h1>Böyle bir buket</h1>
+  <div id="gosterim-buket" class="buket"></div><ul id="liste"></ul><p id="gosterim-ambalaj"></p>
+  <p class="kucuk">Bu bir çizimdir, sipariş değildir. Fiyatı ve hazırlanışı çiçekçiyle konuşulur.</p>
+  <button id="cicekciye" class="dugme" type="button">Çiçekçiye yolla</button><p id="gosterim-durum" class="kucuk durum-satiri" role="status"></p>
+  <button id="duzenle" class="dugme ikinci" type="button">Buketi değiştir</button>
+</main>
+<noscript><p class="durum">Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script type="module" src="js/web/tasarla/ana.js"></script></body></html>

@@ -5,6 +5,7 @@ import { decodeDesign, decodeGift, designLink, encodeDesign, floristMessage, gif
 import { wrapOf } from "../../src/core/wrap.js";
 import { all, make, one, shareText, siteHere, whatsappLink } from "../dom.js";
 import { flowerSrc, mountBouquet } from "../tanitim/cizim.js";
+import { mountTurnable } from "./gorunum.js";
 const EMPTY = { stems: [], paper: 'beyaz', shape: 'klasik' };
 const NO_WORDS = { to: '', from: '', note: '' };
 const describe = (design) => `${design.stems.length} saplık buket, ${wrapLabel(design)}`;
@@ -18,7 +19,7 @@ const showOnly = (id) => {
         one(other).hidden = other !== id;
     scrollTo(0, 0);
 };
-const preview = mountBouquet(one('#gosterim-buket'));
+const preview = mountTurnable(one('#gosterim-buket'));
 let shown = EMPTY;
 const openPreview = (design) => {
     shown = design;
@@ -33,7 +34,7 @@ one('#cicekciye').addEventListener('click', async () => { one('#gosterim-durum')
 const openEditor = (start) => {
     let design = start;
     let past = [];
-    const view = mountBouquet(one('#buket'));
+    const view = mountTurnable(one('#buket'));
     const sections = COLORS.map((color) => ({ color, items: VARIANTS.filter((item) => sectionOf(item) === color.id) }));
     const refreshers = [];
     const change = (part) => {
@@ -48,6 +49,8 @@ const openEditor = (start) => {
         const less = make('button', { type: 'button', className: 'eksi', hidden: true, ariaLabel: `Bir ${full} çıkar` });
         const number = make('b', {});
         less.append(number);
+        add.addEventListener('pointerdown', () => view.warm(item.flower));
+        add.addEventListener('pointerenter', () => view.warm(item.flower));
         add.addEventListener('click', () => change({ stems: addStem(design.stems, stem) }));
         less.addEventListener('click', () => { change({ stems: removeStem(design.stems, stem) }); if (less.hidden)
             add.focus(); });
